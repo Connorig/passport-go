@@ -1,2 +1,2 @@
-const baseURL = '/api'
+const baseURL = '/pp/api'
 export default baseURL;

@@ -11,7 +11,7 @@ import {onMounted, watch} from 'vue'
 const props = defineProps({
   identifyCode: {
     type: String,
-    default: '1234'
+    default: ''
   },
   fontSizeMin: {
     type: Number,
@@ -62,6 +62,12 @@ const props = defineProps({
     default: 40
   }
 })
+
+// 干扰线
+const drawLineNumber = 2
+// 干扰点
+const drawDotNumber = 12
+
 // 生成一个随机数
 const randomNum = (min, max) => {
   return Math.floor(Math.random() * (max - min) + min)
@@ -77,7 +83,7 @@ const randomColor = (min, max) => {
 
 // 绘制干扰线
 const drawLine = (ctx) => {
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < drawLineNumber; i++) {
     ctx.strokeStyle = randomColor(props.lineColorMin, props.lineColorMax)
     ctx.beginPath()
     ctx.moveTo(randomNum(0, props.contentWidth), randomNum(0, props.contentHeight))
@@ -102,7 +108,7 @@ const drawText = (ctx, txt, i) => {
 }
 // 绘制干扰点
 const drawDot = (ctx) => {
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < drawDotNumber; i++) {
     ctx.fillStyle = randomColor(0, 255)
     ctx.beginPath()
     ctx.arc(randomNum(0, props.contentWidth), randomNum(0, props.contentHeight), 1, 0, 2 * Math.PI)

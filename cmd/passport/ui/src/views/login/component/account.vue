@@ -17,7 +17,7 @@
 				:placeholder="$t('message.account.accountPlaceholder2')"
 				prefix-icon="el-icon-lock"
 				v-model="ruleForm.password"
-				autocomplete="off"
+				autocomplete="off"cm
 			>
 				<template #suffix>
 					<i
@@ -78,9 +78,9 @@ export default defineComponent({
 		const state = reactive({
 			isShowPassword: false,
 			ruleForm: {
-				userName: 'admin',
-				password: '123456',
-				code: '1234',
+				userName: '',
+				password: '',
+				code: '',
 			},
 			loading: {
 				signIn: false,
